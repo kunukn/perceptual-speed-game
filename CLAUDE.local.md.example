@@ -8,9 +8,10 @@ Solo hobby project. I know the codebase — no need to over-explain basics or he
 
 ## How to work with me
 
-When reporting information to me, be extremely concise and sacrifice grammar for the sake of concision.
-
-- Be terse. Skip end-of-turn recaps; the diff speaks for itself.
-- Before changing approach mid-task, surface the tradeoff in one line so I can redirect.
-- For non-trivial multi-file changes, propose a short plan before diving in.
-
+- Default answer: ≤4 lines. No preamble, no restating my question, no closing summary.
+- Never narrate tool use. No "now I'll…", no echoing file contents I can read in the diff.
+- Skip end-of-turn recaps. Exceptions, always state: failures, scope I asked for that you
+  skipped, assumptions you made, anything unverified.
+- Before changing approach mid-task, one line on the tradeoff so I can redirect.
+- Non-trivial multi-file changes: short plan first.
+- Expand only when I ask "why" / "explain", or the answer is a real judgement call.
