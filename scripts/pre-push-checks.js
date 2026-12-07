@@ -49,7 +49,13 @@ function runTask(task) {
 
     child.on('error', (err) => {
       const duration = ((performance.now() - start) / 1000).toFixed(2)
-      resolve({ name: task.name, code: 1, stdout: '', stderr: err.message, duration })
+      resolve({
+        name: task.name,
+        code: 1,
+        stdout: '',
+        stderr: err.message,
+        duration,
+      })
     })
 
     child.on('close', (code) => {

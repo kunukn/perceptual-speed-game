@@ -28,20 +28,20 @@ Commonly used symbols are auto-imported via [`unplugin-auto-import`](https://git
 AutoImport({
   imports: autoImportConfig as any,
   dts: true, // generates auto-imports.d.ts for type safety
-});
+})
 ```
 
 The allow-list covers React hooks, `react-router` hooks/components, `cn`/`clsx`, frequently used generic components. For any symbol on the list, no `import` statement is needed:
 
 ```tsx
 // ❌ Before — explicit imports on every file
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router';
-import { cn } from '@/utils/cn';
+import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router'
+import { cn } from '@/utils/cn'
 
 // ✅ After — auto-imported, just use them
-const [open, setOpen] = useState(false);
-const navigate = useNavigate();
+const [open, setOpen] = useState(false)
+const navigate = useNavigate()
 ```
 
 The `dts: true` option generates `auto-imports.d.ts`, so TypeScript and editor IntelliSense still resolve every auto-imported symbol.

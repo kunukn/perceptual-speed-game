@@ -1,4 +1,4 @@
-import type { VitePWAOptions } from 'vite-plugin-pwa';
+import type { VitePWAOptions } from 'vite-plugin-pwa'
 
 /*
  * Precache only the app shell + Latin fonts. Heavy non-Latin font families and
@@ -90,4 +90,4 @@ export const pwaConfig: Partial<VitePWAOptions> = {
       },
     ],
   },
-};
+}

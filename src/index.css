@@ -195,12 +195,12 @@
   }
 
   body {
-    @apply bg-background text-foreground min-h-vhdvh relative flex flex-col;
+    @apply relative flex min-h-vhdvh flex-col bg-background text-foreground;
   }
 
   /* React root. */
   #root {
-    @apply min-h-vhdvh flex flex-1 flex-col;
+    @apply flex min-h-vhdvh flex-1 flex-col;
   }
 
   /*

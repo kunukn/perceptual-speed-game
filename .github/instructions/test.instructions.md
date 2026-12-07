@@ -36,12 +36,12 @@ Since `globals: true` is enabled, **do not import** `describe`, `test`, `it`, `e
 
 ```typescript
 /* ❌ Unnecessary — these are auto-imported globals */
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest'
 
 /* ✅ Correct — only import what is not global */
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { renderHook, act } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { renderHook, act } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 ```
 
 Import order in test files:
@@ -98,8 +98,8 @@ test.each([
   { input: 'abc', expected: 'ABC' },
   { input: '', expected: '' },
 ])('should uppercase "$input" to "$expected"', ({ input, expected }) => {
-  expect(toUpper(input)).toBe(expected);
-});
+  expect(toUpper(input)).toBe(expected)
+})
 ```
 
 ## Test Rationale Comments
@@ -226,7 +226,7 @@ vi.mock('@/apis/userApi', () => ({
   userApi: {
     getUserById: (...args: unknown[]) => mockGetUserById(...args),
   },
-}));
+}))
 ```
 
 ### Function mocks — `vi.fn()`
@@ -246,9 +246,9 @@ expect(onCheckedChange).toHaveBeenCalledTimes(1)
 Use for observing existing functions without replacing them. Always use `vi.spyOn` (not `vitest.spyOn`):
 
 ```typescript
-const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
 // ... test ...
-warnSpy.mockRestore();
+warnSpy.mockRestore()
 ```
 
 ### Global mocks already available
@@ -276,13 +276,13 @@ render(<Component />, { wrapper })
 ### Hooks
 
 ```typescript
-const { result } = renderHook(() => useCustomHook(args), { wrapper });
+const { result } = renderHook(() => useCustomHook(args), { wrapper })
 
-expect(result.current.data).toEqual(expectedData);
+expect(result.current.data).toEqual(expectedData)
 
 act(() => {
-  result.current.updateSomething(newValue);
-});
+  result.current.updateSomething(newValue)
+})
 ```
 
 ### Async operations
@@ -291,16 +291,16 @@ Use `waitFor` for assertions that depend on async state updates:
 
 ```typescript
 await waitFor(() => {
-  expect(result.current.isLoading).toBe(false);
-});
+  expect(result.current.isLoading).toBe(false)
+})
 ```
 
 Use `act` when triggering state changes in hooks:
 
 ```typescript
 await act(async () => {
-  await userEvent.click(screen.getByRole('button'));
-});
+  await userEvent.click(screen.getByRole('button'))
+})
 ```
 
 ## Assertions
@@ -328,8 +328,8 @@ Use `screen.getBy*` when the element must exist. Use `screen.queryBy*` when asse
 
 ```typescript
 test('should format name', () => {
-  expect(formatName({ first: 'John', last: 'Doe' })).toBe('John Doe');
-});
+  expect(formatName({ first: 'John', last: 'Doe' })).toBe('John Doe')
+})
 ```
 
 ### Factory functions — for reusable or complex data
@@ -342,12 +342,12 @@ const createMockUser = (overrides?: Partial<User>): User => ({
   name: 'Test User',
   status: UserStatus.Active,
   ...overrides,
-});
+})
 
 test('should show error for inactive users', () => {
-  const user = createMockUser({ status: UserStatus.Inactive });
+  const user = createMockUser({ status: UserStatus.Inactive })
   // ...
-});
+})
 ```
 
 ### Separate mock files — for large datasets
@@ -355,8 +355,8 @@ test('should show error for inactive users', () => {
 Use `*.mock.ts` or `*.mock.json` next to the test file:
 
 ```typescript
-import { getMockUsers } from './useUserQuery.mock';
-import mockSamples from './useChartData.mock.json';
+import { getMockUsers } from './useUserQuery.mock'
+import mockSamples from './useChartData.mock.json'
 ```
 
 ## Setup & Teardown
@@ -365,9 +365,9 @@ Use `beforeEach` to reset state before each test. Prefer `beforeEach` over `afte
 
 ```typescript
 beforeEach(() => {
-  localStorage.clear();
-  mockFn.mockReset();
-});
+  localStorage.clear()
+  mockFn.mockReset()
+})
 ```
 
 Use `afterEach` only when you need cleanup that differs from setup (e.g., restoring a patched global).

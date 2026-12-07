@@ -90,12 +90,12 @@ Example:
 
 ```typescript
 type UserProfile = {
-  id: string;
-  name: string;
-  email: string;
-};
+  id: string
+  name: string
+  email: string
+}
 
-type UserPreferences = Pick<UserProfile, 'id' | 'name'>;
+type UserPreferences = Pick<UserProfile, 'id' | 'name'>
 ```
 
 ### Naming Conventions
@@ -121,10 +121,10 @@ type UserPreferences = Pick<UserProfile, 'id' | 'name'>;
 
 ```typescript
 // ✅ Correct
-import { useNavigate, Link } from 'react-router';
+import { useNavigate, Link } from 'react-router'
 
 // ❌ Wrong
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom'
 ```
 
 ### Early Return Spacing
@@ -133,13 +133,13 @@ Always add a blank line after a single-line `return` (including early/guard retu
 
 ```typescript
 // ❌ Bad - no blank line after single-line return
-if (!round) return;
-const score = computeScore(round);
+if (!round) return
+const score = computeScore(round)
 
 // ✅ Good - blank line after single-line return
-if (!round) return;
+if (!round) return
 
-const score = computeScore(round);
+const score = computeScore(round)
 ```
 
 ### Code Documentation

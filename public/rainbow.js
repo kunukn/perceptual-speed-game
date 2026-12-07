@@ -4,28 +4,28 @@
 
 let rainbow = function () {
   if (!document.getElementById('rainbow')) {
-    console.log('🌈: ON');
+    console.log('🌈: ON')
 
     let rainbowContent = document.createTextNode(
       '* { outline: 1px solid rgba(255, 127, 0, 0.75); } *:nth-child(2n) { outline: 1px solid rgba(255, 127, 0, 0.75); } *:nth-child(3n) { outline: 1px solid rgba(255, 255, 0, 0.75); } *:nth-child(4n) { outline: 1px solid rgba(0, 255, 0, 0.75); } *:nth-child(5n) { outline: 1px solid rgba(0, 0, 255, 0.75); } *:nth-child(6n) { outline: 1px solid rgba(75, 0, 130, 0.75); } *:nth-child(7n) { outline: 1px solid rgba(148, 0, 211, 0.75); }',
-    );
+    )
 
-    let rainbowElm = document.createElement('style');
-    rainbowElm.appendChild(rainbowContent);
-    rainbowElm.setAttribute('id', 'rainbow');
+    let rainbowElm = document.createElement('style')
+    rainbowElm.appendChild(rainbowContent)
+    rainbowElm.setAttribute('id', 'rainbow')
 
-    document.getElementsByTagName('head')[0].appendChild(rainbowElm);
+    document.getElementsByTagName('head')[0].appendChild(rainbowElm)
   } else {
-    console.log('🌈: OFF');
+    console.log('🌈: OFF')
 
-    document.getElementById('rainbow').outerHTML = '';
+    document.getElementById('rainbow').outerHTML = ''
   }
-};
+}
 
 document.onkeydown = function (e) {
   if (e.altKey && e.shiftKey && e.code === 'KeyR') {
-    rainbow();
+    rainbow()
   }
-};
+}
 
 // rainbow();

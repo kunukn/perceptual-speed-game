@@ -46,8 +46,8 @@ const FALLBACK_ORDER: readonly Lang[] = [
   'da',
 ]
 
-const LANGUAGES_BY_SPEAKERS = FALLBACK_ORDER.map(
-  (code) => LANGUAGES.find((l) => l.code === code)!,
+const LANGUAGES_BY_SPEAKERS = FALLBACK_ORDER.map((code) =>
+  LANGUAGES.find((l) => l.code === code)!,
 )
 
 const MAX_RECENTS = 3

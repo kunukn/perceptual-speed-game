@@ -40,7 +40,7 @@ export function MatchingPairs() {
           {t('matchingPairs.title')}
         </h2>
 
-        <div className="font-hyperlegible mx-auto flex max-w-md flex-wrap justify-center gap-1 text-2xl">
+        <div className="mx-auto flex max-w-md flex-wrap justify-center gap-1 font-hyperlegible text-2xl">
           {pairs.map(([lower, upper], i) => (
             <div
               key={i}

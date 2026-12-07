@@ -29,7 +29,9 @@
 
     "paths": {
       "@/*": ["./src/*"],
-      "@emotion/react/jsx-runtime": ["./node_modules/@emotion/react/jsx-runtime"],
+      "@emotion/react/jsx-runtime": [
+        "./node_modules/@emotion/react/jsx-runtime"
+      ],
       "@emotion/react/jsx-dev-runtime": [
         "./node_modules/@emotion/react/jsx-dev-runtime"
       ]
