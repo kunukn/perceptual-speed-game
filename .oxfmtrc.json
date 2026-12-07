@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "tabWidth": 2,
+  "singleQuote": true,
+  "semi": false,
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "sortTailwindcss": { "stylesheet": "./src/index.css" },
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    "coverage",
+    ".temp",
+    "playwright-report",
+    "test-results",
+    "pnpm-lock.yaml",
+    "auto-imports.d.ts"
+  ]
+}

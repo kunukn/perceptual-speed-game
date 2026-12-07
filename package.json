@@ -17,8 +17,8 @@
     "preview": "vite preview",
     "lint": "node scripts/lint-with-timing.js",
     "typecheck": "node scripts/tscheck-with-timing.js",
-    "format": "prettier --write ./src",
-    "format:check": "prettier --check ./src",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
@@ -76,9 +76,8 @@
     "env-cmd": "11.0.0",
     "husky": "^9.1.7",
     "jsdom": "^29.1.1",
+    "oxfmt": "0.78.0",
     "oxlint": "^1.70.0",
-    "prettier": "^3.8.4",
-    "prettier-plugin-tailwindcss": "^0.8.0",
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.1",
     "typescript": "^6.0.3",
@@ -87,7 +86,7 @@
     "vitest": "4.1.6"
   },
   "lint-staged": {
-    "src/**/*.{ts,tsx,js,jsx,json,css,md}": "prettier --write"
+    "*": "oxfmt --no-error-on-unmatched-pattern"
   },
   "overrides": {
     "react-router-dom": "npm:react-router",
