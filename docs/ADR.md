@@ -48,7 +48,7 @@ The `dts: true` option generates `auto-imports.d.ts`, so TypeScript and editor I
 
 #### 2. Single quotes instead of double quotes
 
-TypeScript/JavaScript string literals use `'single quotes'`, enforced by `.prettierrc`:
+TypeScript/JavaScript string literals use `'single quotes'`, enforced by `.oxfmtrc.json`:
 
 ```json
 { "singleQuote": true }
@@ -56,7 +56,7 @@ TypeScript/JavaScript string literals use `'single quotes'`, enforced by `.prett
 
 #### 3. No semicolons at line endings
 
-JavaScript/TypeScript statements omit trailing semicolons, enforced by `.prettierrc`:
+JavaScript/TypeScript statements omit trailing semicolons, enforced by `.oxfmtrc.json`:
 
 ```json
 { "semi": false }
@@ -78,6 +78,6 @@ JavaScript/TypeScript statements omit trailing semicolons, enforced by `.prettie
 
 ### How to apply
 
-- Run `pnpm format` to enforce single quotes and no semicolons (Prettier).
+- Run `pnpm format` to enforce single quotes and no semicolons (oxfmt).
 - Before adding an `import`, check `auto-import.config.ts` — if the symbol is listed, omit the import.
 - To make a new shared symbol auto-importable, add it to `auto-import.config.ts`.

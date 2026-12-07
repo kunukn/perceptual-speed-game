@@ -32,8 +32,8 @@ React 19 + TypeScript + Vite. Styling: Tailwind CSS 4 + Emotion + shadcn/Radix U
 
 - `pnpm dev` — Vite dev server
 - `pnpm build` — typechecks (`tsc -b`) then Vite production build
-- `pnpm format` — Prettier write
-- `pnpm format:check` — Prettier check (CI-style)
+- `pnpm format` — oxfmt write (whole repo)
+- `pnpm format:check` — oxfmt check (CI-style)
 - `pnpm test` — Vitest in watch mode
 - `pnpm test:run` — Vitest single run (CI-style)
 - `pnpm test:coverage` — Vitest run with v8 coverage
@@ -42,7 +42,7 @@ Vitest is wired up (`vitest.config.ts`, jsdom + Testing Library, setup in `src/v
 
 ## Conventions
 
-- Always run `pnpm format` after edits to keep Prettier-clean (single quotes, semicolons, tailwind class sorting).
+- Always run `pnpm format` after edits to keep oxfmt-clean (single quotes, no semicolons, Tailwind class sorting; config in `.oxfmtrc.json`). The pre-commit hook also formats staged files. Prettier is not used; don't add it.
 - TypeScript strict mode is on, plus `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`. Don't leave unused symbols.
 - Prefer existing `components/ui` (shadcn/Radix) over hand-rolling new UI primitives.
 - **Auto-imports are configured** via `unplugin-auto-import` (see `auto-import.config.ts`): React hooks, `react-router` exports, and `Button` are auto-imported — don't add explicit import statements for them. The rationale (auto-imports, single quotes, no semicolons) is recorded in [docs/ADR.md](../docs/ADR.md).

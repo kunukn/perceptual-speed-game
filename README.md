@@ -74,7 +74,7 @@ pnpm dev      # start the Vite dev server (http://localhost:5175)
 | `pnpm preview`   | Preview the production build locally           |
 | `pnpm lint`      | Run Oxlint                                     |
 | `pnpm typecheck` | Run the TypeScript compiler                    |
-| `pnpm format`    | Format `src` with Prettier                     |
+| `pnpm format`    | Format the repo with oxfmt                     |
 
 ## Tech Stack
 
